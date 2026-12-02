@@ -1,0 +1,205 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Waktu pembuatan: 01 Des 2026 pada 17.41
+-- Versi server: 10.4.32-MariaDB
+-- Versi PHP: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `dbs_hotel`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `tbl_kamar`
+--
+
+CREATE TABLE `tbl_kamar` (
+  `id` int(11) NOT NULL,
+  `nomor` varchar(8) NOT NULL,
+  `tipe` varchar(30) NOT NULL,
+  `kapasitas` int(11) NOT NULL,
+  `harga` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `tbl_kamar`
+--
+
+INSERT INTO `tbl_kamar` (`id`, `nomor`, `tipe`, `kapasitas`, `harga`) VALUES
+(1, '101', 'Standard', 2, 750000),
+(2, '201', 'Deluxe', 2, 1050000),
+(3, '301', 'Family', 4, 1500000),
+(4, '401', 'Suite', 3, 2250000),
+(5, '501', 'Presidential', 4, 5000000),
+(6, '601', 'Poor', 10, 200000);
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `tbl_reservasi`
+--
+
+CREATE TABLE `tbl_reservasi` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `kamar_id` int(11) NOT NULL,
+  `nama` varchar(100) NOT NULL,
+  `masuk` date NOT NULL,
+  `keluar` date NOT NULL,
+  `tamu` int(11) NOT NULL,
+  `tarif` int(11) NOT NULL,
+  `request_id` char(36) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `tbl_reservasi`
+--
+
+INSERT INTO `tbl_reservasi` (`id`, `user_id`, `kamar_id`, `nama`, `masuk`, `keluar`, `tamu`, `tarif`, `request_id`) VALUES
+(6, 3, 6, 'MDANIL', '2026-12-02', '2026-12-03', 10, 200000, '241c67d1-b5cf-438c-8847-74829042788c');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `tbl_sesi`
+--
+
+CREATE TABLE `tbl_sesi` (
+  `token_hash` char(64) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `expires_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `tbl_sesi`
+--
+
+INSERT INTO `tbl_sesi` (`token_hash`, `user_id`, `expires_at`) VALUES
+('2c3710e2515cce95f4cb71d5826d29ca062d57c4a0f13879caaf30e018a0019e', 1, '2026-11-28 23:14:50'),
+('33df00d65f3882fbd3cebaaf940838e9a91b6c602c81bbe1fba9e1c587aefe34', 1, '2026-11-28 02:01:30'),
+('48f6722d99f1c1357cd3cd29dbae9bcef6046e48ba10bbabe815797807713182', 2, '2026-11-29 17:52:52'),
+('5666ab9c3d124922b379dd1c5da7c39b9ed918d6421c3c6fbd3d99d7eb8e682a', 3, '2026-11-30 01:34:08'),
+('5e656d4337f3c2b406ed9fee9237202ce4f890df56857c5f52294b4c7a1fc6c0', 2, '2026-11-29 00:39:31'),
+('796e667b7f79c800140978fa4bab8a2b58387c9988040d8c7a8583482706de54', 1, '2026-11-28 22:59:03'),
+('95884000c60ce3bbd9af0212f3b48c76c850fd739ff8f9cfdb53a5b48e5b6178', 2, '2026-11-29 00:43:16'),
+('b354e310cf3f023453e5f0668125f0b108e328cd5f49c3d2600f3163f14a5ced', 1, '2026-11-28 23:56:43'),
+('b8c03d46ec93945aa5b06474b34f1fc47786c0985f023ed4600c5bcdb3aceb85', 1, '2026-11-28 23:27:41'),
+('bdf8fc0a89ae1648aa5ddd7b22cb07d87f326f8014c3e60ea7ae8afcddfc1d76', 3, '2026-11-30 01:40:49'),
+('dc7f07039701e422fabf38e01fa56dab0efe0fa8b60c77c974768bd88e1aebdb', 1, '2026-11-28 23:30:52'),
+('e343983ae1c3d4a30403772e3c3bf9fbdf164bf5967d5c5cf38e4bdf0325da42', 1, '2026-11-28 23:25:18'),
+('eca67893631c79b11223c98687b6490eb1f817ce4ee018016170ced3d8c22908', 2, '2026-11-29 00:46:18'),
+('f49db19cd0edb7e69a9c9cfe14e9923a528c18eda88f668204ab62284b5443f5', 2, '2026-11-29 00:31:03'),
+('f8670c7c67e127e9854ff322f1bab1905721b6d5362a319848e709507d36f430', 2, '2026-11-29 17:36:01');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `tbl_user`
+--
+
+CREATE TABLE `tbl_user` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `nama_lengkap` varchar(100) NOT NULL,
+  `password_hash` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `tbl_user`
+--
+
+INSERT INTO `tbl_user` (`id`, `username`, `nama_lengkap`, `password_hash`) VALUES
+(1, 'demo', 'Tamu Demo', '$2b$10$7p3DdKv97GpRp0K67QXh5.yjV8ay5yxWnuSK5rdbzo/fBAqn.Knym'),
+(2, 'anugrah', 'Muhammad Anugerah', '$2y$10$hmw5J490FOsdLuYqxL9Nu.mEoaeGOkWtLpsgAsjjcnKeVjOvyzq8q'),
+(3, 'danil', 'MDANIL', '$2y$10$cXpXkHRDTa/0T42nv6f9o.8pklUqghMF2zpyVVkkhX1s331vT1eiS');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indeks untuk tabel `tbl_kamar`
+--
+ALTER TABLE `tbl_kamar`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nomor` (`nomor`);
+
+--
+-- Indeks untuk tabel `tbl_reservasi`
+--
+ALTER TABLE `tbl_reservasi`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `user_id` (`user_id`,`request_id`),
+  ADD KEY `kamar_id` (`kamar_id`,`masuk`,`keluar`);
+
+--
+-- Indeks untuk tabel `tbl_sesi`
+--
+ALTER TABLE `tbl_sesi`
+  ADD PRIMARY KEY (`token_hash`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Indeks untuk tabel `tbl_user`
+--
+ALTER TABLE `tbl_user`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`);
+
+--
+-- AUTO_INCREMENT untuk tabel yang dibuang
+--
+
+--
+-- AUTO_INCREMENT untuk tabel `tbl_kamar`
+--
+ALTER TABLE `tbl_kamar`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT untuk tabel `tbl_reservasi`
+--
+ALTER TABLE `tbl_reservasi`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT untuk tabel `tbl_user`
+--
+ALTER TABLE `tbl_user`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
+--
+
+--
+-- Ketidakleluasaan untuk tabel `tbl_reservasi`
+--
+ALTER TABLE `tbl_reservasi`
+  ADD CONSTRAINT `tbl_reservasi_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
+  ADD CONSTRAINT `tbl_reservasi_ibfk_2` FOREIGN KEY (`kamar_id`) REFERENCES `tbl_kamar` (`id`);
+
+--
+-- Ketidakleluasaan untuk tabel `tbl_sesi`
+--
+ALTER TABLE `tbl_sesi`
+  ADD CONSTRAINT `tbl_sesi_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
